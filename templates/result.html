@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METAR Results - {{ airport_code }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .airport-code {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            line-height: 1.6;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .details {
+            margin-bottom: 30px;
+        }
+
+        .details h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .detail-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .raw-metar {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .raw-metar h3 {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .raw-metar code {
+            display: block;
+            font-family: 'Courier New', monospace;
+            color: #333;
+            font-size: 0.95em;
+            word-wrap: break-word;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-button:active {
+            transform: translateY(0);
+        }
+
+        .button-container {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Weather Report for <span class="airport-code">{{ airport_code }}</span></h1>
+        </div>
+
+        {% if summary %}
+        <div class="summary-box">
+            {{ summary }}
+        </div>
+        {% endif %}
+
+        <div class="details">
+            <h2>Detailed Information</h2>
+
+            {% if decoded.time %}
+            <div class="detail-item">
+                <div class="detail-label">Observation Time</div>
+                <div class="detail-value">{{ decoded.time }}</div>
+            </div>
+            {% endif %}
+
+            {% if decoded.sky_condition %}
+            <div class="detail-item">
+                <div class="detail-label">Sky Condition</div>
+                <div class="detail-value">{{ decoded.sky_condition }}</div>
+            </div>
+            {% endif %}
+
+            {% if decoded.weather %}
+            <div class="detail-item">
+                <div class="detail-label">Weather</div>
+                <div class="detail-value">{{ decoded.weather }}</div>
+            </div>
+            {% endif %}
+
+            {% if decoded.temperature %}
+            <div class="detail-item">
+                <div class="detail-label">Temperature</div>
+                <div class="detail-value">{{ decoded.temperature }}</div>
+            </div>
+            {% endif %}
+
+            {% if decoded.dewpoint %}
+            <div class="detail-item">
+                <div class="detail-label">Dewpoint</div>
+                <div class="detail-value">{{ decoded.dewpoint }}</div>
+            </div>
+            {% endif %}
+
+            {% if decoded.wind %}
+            <div class="detail-item">
+                <div class="detail-label">Wind</div>
+                <div class="detail-value">{{ decoded.wind }}</div>
+            </div>
+            {% endif %}
+
+            {% if decoded.visibility %}
+            <div class="detail-item">
+                <div class="detail-label">Visibility</div>
+                <div class="detail-value">{{ decoded.visibility }}</div>
+            </div>
+            {% endif %}
+
+            {% if decoded.altimeter %}
+            <div class="detail-item">
+                <div class="detail-label">Altimeter Setting</div>
+                <div class="detail-value">{{ decoded.altimeter }}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="raw-metar">
+            <h3>Raw METAR</h3>
+            <code>{{ raw_metar }}</code>
+        </div>
+
+        <div class="button-container">
+            <a href="/" class="back-button">Check Another Airport</a>
+        </div>
+    </div>
+</body>
+</html>
